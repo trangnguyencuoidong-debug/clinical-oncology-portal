@@ -1,0 +1,1213 @@
+/* ==========================================================================
+   Clinical Oncology & Precision Medicine Portal — Clinical Editorial UI
+   Author: Thanh-Thanh Thi Nguyen, MD, MSc
+   Palette: Deep Clinical Indigo (#1e1b4b / #283593 / #3949ab)
+            & Precision Crimson (#be123c / #e11d48)
+   Standards: WCAG AA contrast (Light & Slate Dark), Mobile-First (375px+)
+   ========================================================================== */
+
+:root {
+  --onc-primary: #283593;
+  --onc-primary-strong: #1e1b4b;
+  --onc-primary-soft: #3949ab;
+  --onc-primary-mid: #312e81;
+  --onc-accent: #be123c;
+  --onc-accent-bright: #e11d48;
+  --onc-live: #047857;
+  --onc-live-strong: #065f46;
+  --onc-radius-sm: 8px;
+  --onc-radius-md: 12px;
+  --onc-radius-lg: 16px;
+}
+
+/* Light Mode Tokens */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #283593;
+  --md-primary-fg-color--light: #3949ab;
+  --md-primary-fg-color--dark: #1e1b4b;
+  --md-accent-fg-color: #be123c;
+
+  --onc-surface: #ffffff;
+  --onc-surface-alt: #f8fafc;
+  --onc-surface-tint: rgba(40, 53, 147, 0.045);
+  --onc-surface-crimson-tint: rgba(190, 18, 60, 0.045);
+  --onc-border: #e2e8f0;
+  --onc-border-strong: rgba(40, 53, 147, 0.30);
+  --onc-border-crimson: rgba(190, 18, 60, 0.28);
+  --onc-ink: #0f172a;
+  --onc-ink-muted: #475569;
+  --onc-link-accent: #283593;
+  --onc-crimson-fg: #be123c;
+  --onc-badge-bg: rgba(40, 53, 147, 0.09);
+  --onc-badge-fg: #1e1b4b;
+  --onc-badge-crimson-bg: rgba(190, 18, 60, 0.10);
+  --onc-badge-crimson-fg: #9f1239;
+  --onc-badge-live-bg: rgba(4, 120, 87, 0.11);
+  --onc-badge-live-fg: #065f46;
+  --onc-badge-live-border: rgba(4, 120, 87, 0.28);
+  --onc-badge-queued-bg: rgba(100, 116, 139, 0.11);
+  --onc-badge-queued-fg: #475569;
+  --onc-badge-queued-border: rgba(100, 116, 139, 0.24);
+  --onc-track-bg: #e2e8f0;
+  --onc-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --onc-shadow-md: 0 10px 26px -8px rgba(30, 27, 75, 0.11), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --onc-hero-bg: linear-gradient(135deg, #eef2ff 0%, #ffffff 56%, #fff1f2 100%);
+  --onc-table-head-bg: #eef2ff;
+  --onc-table-row-hover: rgba(40, 53, 147, 0.035);
+}
+
+/* Dark Mode Tokens (Deep Indigo Slate) */
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #0b1120;
+  --md-default-fg-color: #f1f5f9;
+  --md-default-fg-color--light: #cbd5e1;
+  --md-default-fg-color--lighter: #94a3b8;
+  --md-code-bg-color: #162033;
+  --md-primary-fg-color: #1e1b4b;
+  --md-primary-fg-color--light: #312e81;
+  --md-primary-fg-color--dark: #151238;
+  --md-accent-fg-color: #fb7185;
+
+  --onc-surface: #162033;
+  --onc-surface-alt: #111827;
+  --onc-surface-tint: rgba(129, 140, 248, 0.09);
+  --onc-surface-crimson-tint: rgba(244, 63, 94, 0.09);
+  --onc-border: rgba(129, 140, 248, 0.22);
+  --onc-border-strong: rgba(129, 140, 248, 0.44);
+  --onc-border-crimson: rgba(251, 113, 133, 0.36);
+  --onc-ink: #f8fafc;
+  --onc-ink-muted: #cbd5e1;
+  --onc-link-accent: #a5b4fc;
+  --onc-crimson-fg: #fda4af;
+  --onc-badge-bg: rgba(129, 140, 248, 0.16);
+  --onc-badge-fg: #c7d2fe;
+  --onc-badge-crimson-bg: rgba(244, 63, 94, 0.18);
+  --onc-badge-crimson-fg: #fecdd3;
+  --onc-badge-live-bg: rgba(16, 185, 129, 0.16);
+  --onc-badge-live-fg: #6ee7b7;
+  --onc-badge-live-border: rgba(52, 211, 153, 0.35);
+  --onc-badge-queued-bg: rgba(148, 163, 184, 0.14);
+  --onc-badge-queued-fg: #cbd5e1;
+  --onc-badge-queued-border: rgba(148, 163, 184, 0.26);
+  --onc-track-bg: rgba(148, 163, 184, 0.22);
+  --onc-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.38);
+  --onc-shadow-md: 0 14px 32px -10px rgba(0, 0, 0, 0.55);
+  --onc-hero-bg: linear-gradient(135deg, #0f172a 0%, #1e1b4b 58%, #2d1222 100%);
+  --onc-table-head-bg: #1e293b;
+  --onc-table-row-hover: rgba(129, 140, 248, 0.08);
+}
+
+/* Global Overflow Safety & Edge-to-Edge Header Integrity (375px+ Mobile) */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.md-header {
+  width: 100%;
+  max-width: 100%;
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  border-bottom: 2px solid var(--onc-accent);
+}
+
+.md-header__inner {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.md-header__title {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.md-header__button,
+.md-header__option {
+  flex-shrink: 0;
+}
+
+.md-container,
+.md-main,
+.md-main__inner,
+.md-content,
+.md-content__inner,
+.md-footer {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Typography & Clinical Scannability */
+.md-typeset {
+  line-height: 1.7;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.md-typeset h1 {
+  font-weight: 780;
+  letter-spacing: -0.025em;
+  color: var(--onc-ink);
+  margin-bottom: 0.75rem;
+}
+
+.md-typeset h2 {
+  font-weight: 720;
+  letter-spacing: -0.015em;
+  border-bottom: 1px solid var(--onc-border);
+  padding-bottom: 0.42rem;
+  margin-top: 2.1rem;
+}
+
+.md-typeset h3 {
+  font-weight: 660;
+  letter-spacing: -0.01em;
+}
+
+.md-typeset code {
+  border-radius: 5px;
+  font-size: 0.86em;
+}
+
+/* Header Logo Polish */
+.md-header__button.md-logo {
+  padding: 0.22rem;
+  margin: 0.2rem;
+}
+
+.md-header__button.md-logo img {
+  border-radius: 7px;
+  object-fit: cover;
+  height: 1.65rem;
+  width: 1.65rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+/* ==========================================================================
+   1-Click EN | VI Header Language Switcher Pill
+   ========================================================================== */
+.onc-lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 2px;
+  padding: 3px;
+  margin: 0 8px 0 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  line-height: 1;
+}
+
+.onc-lang-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.94);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  height: 28px;
+  min-width: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.onc-lang-btn:not(.is-active):hover {
+  background: rgba(255, 255, 255, 0.20);
+  color: #ffffff;
+}
+
+.onc-lang-btn.is-active {
+  background: #ffffff;
+  color: #1e1b4b;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.24);
+  cursor: default;
+}
+
+.onc-lang-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .md-header__inner {
+    padding-left: 0.2rem;
+    padding-right: 0.2rem;
+  }
+
+  .md-header__title {
+    min-width: 0;
+    flex: 1 1 0%;
+    margin-left: 0.2rem;
+    margin-right: 0.2rem;
+  }
+
+  .md-header__button {
+    margin: 0.1rem;
+    padding: 0.35rem;
+  }
+
+  .onc-lang-switcher {
+    margin: 0 2px;
+    padding: 2px;
+  }
+
+  .onc-lang-btn {
+    min-width: 28px;
+    height: 26px;
+    padding: 0 7px;
+    font-size: 0.7rem;
+  }
+}
+
+/* ==========================================================================
+   Executive Home Dashboard — Hero Card
+   ========================================================================== */
+.onc-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  padding: 28px 30px;
+  margin: 0.25rem 0 1.4rem 0;
+  border-radius: var(--onc-radius-lg);
+  background: var(--onc-hero-bg);
+  border: 1px solid var(--onc-border);
+  box-shadow: var(--onc-shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.onc-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--onc-primary-strong) 0%, var(--onc-primary-soft) 52%, var(--onc-accent) 82%, var(--onc-accent-bright) 100%);
+}
+
+.onc-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--onc-badge-crimson-bg);
+  color: var(--onc-badge-crimson-fg);
+  border: 1px solid var(--onc-border-crimson);
+  margin-bottom: 12px;
+}
+
+.md-typeset .onc-hero__title {
+  font-size: clamp(1.5rem, 2.55vw, 2.1rem);
+  line-height: 1.18;
+  margin: 0 0 12px 0;
+  color: var(--onc-ink);
+  font-weight: 820;
+  letter-spacing: -0.025em;
+}
+
+.onc-hero__lead {
+  font-size: 0.94rem;
+  line-height: 1.66;
+  color: var(--onc-ink-muted);
+  margin: 0 0 14px 0;
+}
+
+.onc-hero__meta {
+  font-size: 0.8rem;
+  color: var(--onc-ink-muted);
+  margin: 0 0 18px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.onc-hero__meta strong {
+  color: var(--onc-ink);
+}
+
+.onc-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.md-typeset a.onc-cta-primary,
+.md-typeset a.onc-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 18px;
+  border-radius: var(--onc-radius-sm);
+  font-size: 0.85rem;
+  font-weight: 660;
+  text-decoration: none;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.md-typeset a.onc-cta-primary {
+  background: var(--onc-accent);
+  color: #ffffff;
+  border: 1px solid var(--onc-accent);
+  box-shadow: 0 3px 10px rgba(190, 18, 60, 0.28);
+}
+
+.md-typeset a.onc-cta-primary:hover {
+  background: #9f1239;
+  border-color: #9f1239;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.md-typeset a.onc-cta-secondary {
+  background: var(--onc-surface);
+  color: var(--onc-link-accent);
+  border: 1px solid var(--onc-border-strong);
+}
+
+.md-typeset a.onc-cta-secondary:hover {
+  background: var(--onc-surface-tint);
+  border-color: var(--onc-primary-soft);
+  color: var(--onc-link-accent);
+  transform: translateY(-1px);
+}
+
+.onc-hero__media {
+  margin: 0;
+  border-radius: var(--onc-radius-md);
+  overflow: hidden;
+  border: 1px solid var(--onc-border);
+  background: #13112c;
+  box-shadow: var(--onc-shadow-sm);
+}
+
+.onc-hero__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .onc-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 20px 18px;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .onc-hero__actions {
+    flex-direction: column;
+  }
+
+  .md-typeset a.onc-cta-primary,
+  .md-typeset a.onc-cta-secondary {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   4-Column KPI Metrics Strip
+   ========================================================================== */
+.onc-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 1.2rem 0 1.8rem 0;
+}
+
+.onc-kpi-card {
+  background: var(--onc-surface);
+  border: 1px solid var(--onc-border);
+  border-top: 3px solid var(--onc-primary);
+  border-radius: var(--onc-radius-md);
+  padding: 15px 16px;
+  box-shadow: var(--onc-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.onc-kpi-card--crimson {
+  border-top-color: var(--onc-accent);
+}
+
+.onc-kpi-card--live {
+  border-top-color: var(--onc-live);
+}
+
+.onc-kpi-value {
+  font-size: 1.52rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--onc-ink);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.onc-kpi-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--onc-ink-muted);
+  line-height: 1.35;
+}
+
+@media (max-width: 768px) {
+  .onc-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .onc-kpi-card {
+    padding: 12px 13px;
+  }
+
+  .onc-kpi-value {
+    font-size: 1.28rem;
+  }
+}
+
+/* ==========================================================================
+   Track Section Headers & 18-Disease Roadmap Card Grid
+   ========================================================================== */
+.onc-track-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 1.95rem 0 0.9rem 0;
+  padding-bottom: 0.48rem;
+  border-bottom: 1px solid var(--onc-border);
+}
+
+.onc-track-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 1.08rem;
+  font-weight: 760;
+  color: var(--onc-ink);
+  margin: 0;
+}
+
+.onc-track-pill {
+  font-size: 0.7rem;
+  font-weight: 760;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--onc-badge-bg);
+  color: var(--onc-badge-fg);
+  border: 1px solid var(--onc-border-strong);
+}
+
+.onc-track-count {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--onc-ink-muted);
+}
+
+.onc-disease-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 0 0 1.45rem 0;
+}
+
+@media (max-width: 480px) {
+  .onc-disease-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+.onc-disease-card {
+  background: var(--onc-surface);
+  border: 1px solid var(--onc-border);
+  border-radius: var(--onc-radius-md);
+  padding: 18px 18px 16px 18px;
+  box-shadow: var(--onc-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.16s ease;
+}
+
+.onc-disease-card--live {
+  border-top: 3px solid var(--onc-live);
+}
+
+.onc-disease-card--live:hover {
+  border-color: var(--onc-primary-soft);
+  border-top-color: var(--onc-live);
+  box-shadow: var(--onc-shadow-md);
+  transform: translateY(-2px);
+}
+
+.onc-disease-card--live.is-chapter-done {
+  border-color: var(--onc-live);
+  background: linear-gradient(180deg, var(--onc-badge-live-bg) 0%, var(--onc-surface) 38%);
+}
+
+.onc-disease-card--queued {
+  background: var(--onc-surface-alt);
+  border-style: dashed;
+  border-color: var(--onc-border);
+}
+
+.onc-disease-card--queued.is-drafting {
+  border-top: 3px solid var(--onc-accent);
+  border-style: solid;
+  border-color: var(--onc-border-crimson);
+  background: linear-gradient(180deg, var(--onc-surface-crimson-tint) 0%, var(--onc-surface) 42%);
+}
+
+.onc-disease-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-bottom: 6px;
+}
+
+.onc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  font-weight: 740;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  line-height: 1.3;
+}
+
+.onc-badge--live {
+  background: var(--onc-badge-live-bg);
+  color: var(--onc-badge-live-fg);
+  border: 1px solid var(--onc-badge-live-border);
+}
+
+.onc-badge--drafting {
+  background: var(--onc-badge-crimson-bg);
+  color: var(--onc-badge-crimson-fg);
+  border: 1px solid var(--onc-border-crimson);
+}
+
+.onc-badge--queued {
+  background: var(--onc-badge-queued-bg);
+  color: var(--onc-badge-queued-fg);
+  border: 1px solid var(--onc-badge-queued-border);
+}
+
+.onc-badge--pilot {
+  font-family: var(--md-code-font-family, "JetBrains Mono", monospace);
+  background: var(--onc-badge-bg);
+  color: var(--onc-badge-fg);
+  border: 1px solid var(--onc-border-strong);
+}
+
+.onc-disease-name {
+  font-size: 0.99rem;
+  font-weight: 740;
+  line-height: 1.34;
+  color: var(--onc-ink);
+  margin: 0 0 6px 0;
+}
+
+.onc-disease-desc {
+  font-size: 0.82rem;
+  line-height: 1.56;
+  color: var(--onc-ink-muted);
+  margin: 0;
+}
+
+.onc-disease-meta {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--onc-ink-muted);
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.onc-chapter-done-chip {
+  display: none;
+  font-size: 0.72rem;
+  font-weight: 750;
+  color: var(--onc-badge-live-fg);
+  background: var(--onc-badge-live-bg);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.onc-disease-card.is-chapter-done .onc-chapter-done-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.md-typeset a.onc-disease-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 7px 13px;
+  margin-top: 2px;
+  border-radius: var(--onc-radius-sm);
+  background: var(--onc-primary);
+  border: 1px solid var(--onc-primary);
+  color: #ffffff;
+  font-size: 0.81rem;
+  font-weight: 660;
+  text-decoration: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.md-typeset a.onc-disease-link:hover {
+  background: var(--onc-accent);
+  border-color: var(--onc-accent);
+  color: #ffffff;
+}
+
+.onc-disease-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: var(--onc-radius-sm);
+  background: var(--onc-surface);
+  border: 1px solid var(--onc-border);
+  color: var(--onc-ink-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  user-select: none;
+}
+
+.onc-disease-card--queued.is-drafting .onc-disease-status-bar {
+  border-color: var(--onc-border-crimson);
+  color: var(--onc-crimson-fg);
+}
+
+/* ==========================================================================
+   Interactive Reading Progress Widget
+   ========================================================================== */
+.onc-progress-box {
+  background: var(--onc-surface);
+  border: 1px solid var(--onc-border);
+  border-left: 4px solid var(--onc-primary);
+  border-radius: var(--onc-radius-md);
+  padding: 16px 18px;
+  margin: 0.9rem 0 1.4rem 0;
+  box-shadow: var(--onc-shadow-sm);
+}
+
+.onc-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.onc-progress-title-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.onc-progress-label {
+  font-size: 0.9rem;
+  font-weight: 720;
+  color: var(--onc-ink);
+}
+
+.onc-progress-sub {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--onc-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.onc-progress-track-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--onc-badge-crimson-bg);
+  color: var(--onc-badge-crimson-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.onc-progress-pct {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--onc-link-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.onc-progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--onc-track-bg);
+  overflow: hidden;
+}
+
+.onc-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--onc-primary), var(--onc-accent));
+  transition: width 0.28s ease;
+}
+
+.onc-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 12px;
+}
+
+.onc-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  min-height: 40px;
+  padding: 7px 14px;
+  border-radius: var(--onc-radius-sm);
+  border: 1px solid var(--onc-border-strong);
+  background: var(--onc-surface-alt);
+  color: var(--onc-link-accent);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 660;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+
+.onc-btn:hover {
+  background: var(--onc-surface-tint);
+  border-color: var(--onc-accent);
+}
+
+.onc-btn:focus-visible {
+  outline: 2px solid var(--onc-accent);
+  outline-offset: 2px;
+}
+
+.onc-btn.is-primary {
+  background: var(--onc-primary);
+  border-color: var(--onc-primary);
+  color: #ffffff;
+}
+
+.onc-btn.is-primary:hover {
+  background: var(--onc-primary-strong);
+  border-color: var(--onc-primary-strong);
+}
+
+.onc-btn.is-completed {
+  background: var(--onc-live);
+  border-color: var(--onc-live);
+  color: #ffffff;
+}
+
+.onc-btn.is-completed:hover {
+  background: var(--onc-live-strong);
+  border-color: var(--onc-live-strong);
+}
+
+.onc-status-msg {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--onc-crimson-fg);
+  margin-left: auto;
+}
+
+.onc-nav-tick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--onc-badge-live-bg);
+  color: var(--onc-badge-live-fg);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+@media (max-width: 520px) {
+  .onc-progress-box {
+    padding: 14px;
+  }
+
+  .onc-actions-row .onc-btn {
+    flex: 1 1 auto;
+  }
+
+  .onc-status-msg {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}
+
+/* ==========================================================================
+   Global vs. Vietnam Clinical Regimen Tabs (pymdownx.tabbed)
+   ========================================================================== */
+.md-typeset .tabbed-set {
+  background: var(--onc-surface);
+  border: 1px solid var(--onc-border);
+  border-top: 3px solid var(--onc-primary);
+  border-radius: var(--onc-radius-md);
+  padding: 0.45rem 1.15rem 1.1rem 1.15rem;
+  margin: 1.35rem 0;
+  box-shadow: var(--onc-shadow-sm);
+}
+
+.md-typeset .tabbed-labels {
+  box-shadow: 0 -1px 0 var(--onc-border) inset;
+  gap: 0.25rem;
+}
+
+.md-typeset .tabbed-labels > label {
+  font-weight: 700;
+  font-size: 0.83rem;
+  letter-spacing: 0.01em;
+  padding: 0.78rem 1.1rem;
+  color: var(--onc-ink-muted);
+}
+
+.md-typeset .tabbed-set > input:checked + label,
+.md-typeset .tabbed-labels > label.tabbed-label--active {
+  color: var(--onc-crimson-fg);
+}
+
+.md-typeset .tabbed-labels--linked > label:hover {
+  color: var(--onc-link-accent);
+}
+
+.md-typeset .tabbed-content {
+  padding-top: 0.45rem;
+}
+
+.md-typeset .tabbed-block h4 {
+  color: var(--onc-link-accent);
+  border-left: 3px solid var(--onc-accent);
+  padding-left: 0.65rem;
+  margin-top: 1.25rem;
+  margin-bottom: 0.55rem;
+}
+
+/* ==========================================================================
+   Clinical Data Tables (Responsive, Zero Overflow on 390px)
+   ========================================================================== */
+.md-typeset__scrollwrap {
+  margin: 1.05rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--onc-radius-sm);
+}
+
+.md-typeset__table {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+}
+
+.md-typeset table:not([class]) {
+  border: 1px solid var(--onc-border);
+  border-radius: var(--onc-radius-sm);
+  font-size: 0.82rem;
+  line-height: 1.54;
+  box-shadow: var(--onc-shadow-sm);
+  width: 100%;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: var(--onc-table-head-bg);
+  color: var(--onc-ink);
+  font-weight: 720;
+  border-bottom: 2px solid var(--onc-primary-soft);
+  padding: 0.72rem 0.88rem;
+  white-space: normal;
+  min-width: 112px;
+  line-height: 1.35;
+  vertical-align: bottom;
+}
+
+.md-typeset table:not([class]) td {
+  border-top: 1px solid var(--onc-border);
+  padding: 0.68rem 0.88rem;
+  vertical-align: top;
+}
+
+.md-typeset table:not([class]) tbody tr:nth-child(even) {
+  background-color: var(--onc-surface-alt);
+}
+
+.md-typeset table:not([class]) tbody tr:hover {
+  background-color: var(--onc-table-row-hover);
+}
+
+/* ==========================================================================
+   Mermaid Clinical & Molecular Diagnostic Workflow Diagrams
+   ========================================================================== */
+.md-typeset .mermaid {
+  background: var(--onc-surface-alt);
+  border: 1px solid var(--onc-border);
+  border-radius: var(--onc-radius-md);
+  padding: 18px 14px;
+  margin: 1.25rem 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  text-align: center;
+  box-shadow: var(--onc-shadow-sm);
+}
+
+.md-typeset .mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ==========================================================================
+   Admonitions & Self-Assessment Details Polish
+   ========================================================================== */
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: var(--onc-radius-sm);
+  box-shadow: var(--onc-shadow-sm);
+}
+
+.md-typeset details.question {
+  border-color: var(--onc-primary-soft);
+}
+
+.md-typeset details.question > summary {
+  font-weight: 660;
+}
+
+/* ==========================================================================
+   Author & Selected Peer-Reviewed Research Spotlight
+   ========================================================================== */
+.onc-author-spotlight {
+  background: var(--onc-surface);
+  border: 1px solid var(--onc-border);
+  border-top: 3px solid var(--onc-primary);
+  border-radius: var(--onc-radius-lg);
+  padding: 24px 26px;
+  margin: 1rem 0 1.8rem 0;
+  box-shadow: var(--onc-shadow-md);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.onc-author-header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--onc-border);
+}
+
+.onc-author-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.7rem;
+  font-weight: 760;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--onc-badge-crimson-bg);
+  color: var(--onc-badge-crimson-fg);
+  margin-bottom: 8px;
+}
+
+.md-typeset .onc-author-name {
+  margin: 0 0 6px 0;
+  font-size: 1.18rem;
+  font-weight: 760;
+  line-height: 1.3;
+  color: var(--onc-ink);
+  letter-spacing: -0.015em;
+}
+
+.onc-author-role {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.62;
+  color: var(--onc-ink-muted);
+}
+
+.onc-author-role strong {
+  color: var(--onc-ink);
+}
+
+.onc-author-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.onc-author-tag {
+  font-size: 0.74rem;
+  font-weight: 660;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--onc-surface-alt);
+  border: 1px solid var(--onc-border-strong);
+  color: var(--onc-link-accent);
+}
+
+.onc-pub-heading {
+  font-size: 0.78rem;
+  font-weight: 760;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--onc-crimson-fg);
+  margin: 18px 0 12px 0;
+}
+
+.md-typeset ol.onc-pub-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.md-typeset ol.onc-pub-list > li.onc-pub-item {
+  margin: 0;
+  padding: 13px 15px;
+  border-radius: var(--onc-radius-md);
+  background: var(--onc-surface-alt);
+  border: 1px solid var(--onc-border);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.md-typeset ol.onc-pub-list > li.onc-pub-item:hover {
+  border-color: var(--onc-accent);
+  background: var(--onc-surface-tint);
+}
+
+.onc-pub-year {
+  font-family: var(--md-code-font-family, "JetBrains Mono", monospace);
+  font-size: 0.72rem;
+  font-weight: 760;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--onc-badge-bg);
+  color: var(--onc-badge-fg);
+  line-height: 1.3;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+.onc-pub-body {
+  min-width: 0;
+}
+
+.onc-pub-citation {
+  margin: 0 0 6px 0;
+  font-size: 0.83rem;
+  line-height: 1.58;
+  color: var(--onc-ink);
+}
+
+.onc-pub-citation strong {
+  color: var(--onc-link-accent);
+  font-weight: 700;
+}
+
+.md-typeset a.onc-pub-doi {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--md-code-font-family, "JetBrains Mono", monospace);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--onc-link-accent);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  padding: 2px 0;
+}
+
+.md-typeset a.onc-pub-doi:hover {
+  text-decoration: underline;
+  color: var(--onc-crimson-fg);
+}
+
+@media (max-width: 600px) {
+  .onc-author-spotlight {
+    padding: 18px 15px;
+  }
+
+  .md-typeset ol.onc-pub-list > li.onc-pub-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .onc-pub-year {
+    justify-self: start;
+  }
+}

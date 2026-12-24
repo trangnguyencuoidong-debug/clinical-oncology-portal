@@ -1,0 +1,104 @@
+site_name: Clinical Oncology & Precision Medicine Portal
+site_description: Evidence-based bilingual clinical reference portal for Adult Oncology, Molecular Biomarkers, NCCN/ESMO/WHO 5th Ed. Guidelines, and Vietnam Clinical Practice
+site_author: Thanh-Thanh Thi Nguyen, MD, MSc
+site_url: https://trangnguyencuoidong-debug.github.io/clinical-oncology-portal/
+docs_dir: docs/en
+site_dir: site
+copyright: "&copy; 2026 Thanh-Thanh Thi Nguyen, MD, MSc &mdash; Clinical Oncology &amp; Precision Medicine Portal"
+
+theme:
+  name: material
+  language: en
+  logo: assets/images/logo-oncology-portal.jpg
+  favicon: assets/images/logo-oncology-portal.jpg
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: red
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: red
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - toc.follow
+
+plugins:
+  - search:
+      lang: en
+      separator: '[\s\-\.]+'
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+  - tables
+  - attr_list
+  - md_in_html
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+  - javascripts/lang-switcher.js
+  - javascripts/study-progress.js
+
+# BEGIN AUTO-GENERATED NAV
+nav:
+  - Home: index.md
+  - "Track I. Neuro-Oncology":
+      - "Adult Diffuse Gliomas (IDH-Mutant & Glioblastoma)": 01-neuro-oncology/glioma.md
+  - "Track II. Hematologic Malignancies":
+      - "Acute Myeloid Leukemia (AML)": 02-hematologic-malignancies/aml.md
+      - "Acute Lymphoblastic Leukemia (ALL)": 02-hematologic-malignancies/all.md
+      - "Multiple Myeloma (MM)": 02-hematologic-malignancies/multiple-myeloma.md
+      - "Malignant Lymphomas (DLBCL & Hodgkin Lymphoma)": 02-hematologic-malignancies/lymphoma.md
+  - "Track III. Gastrointestinal & Hepatopancreatobiliary Cancers":
+      - "Gastric Cancer (Gastric & Gastroesophageal Junction Adenocarcinoma)": 03-gi-hpb-oncology/gastric-cancer.md
+      - "Hepatocellular Carcinoma (HCC)": 03-gi-hpb-oncology/liver-cancer-hcc.md
+      - "Pancreatic Ductal Adenocarcinoma (PDAC)": 03-gi-hpb-oncology/pancreatic-cancer.md
+      - "Colorectal Cancer (CRC)": 03-gi-hpb-oncology/colorectal-cancer.md
+      - "Esophageal Cancer (Esophageal Squamous Cell Carcinoma & Adenocarcinoma)": 03-gi-hpb-oncology/esophageal-cancer.md
+  - "Track IV. Thoracic, Head & Neck Oncology":
+      - "Lung Cancer (NSCLC & SCLC)": 04-thoracic-head-neck/lung-cancer.md
+      - "Nasopharyngeal Carcinoma (NPC)": 04-thoracic-head-neck/nasopharyngeal-cancer.md
+      - "Thyroid Cancer (Differentiated, Medullary & Anaplastic Thyroid Carcinoma)": 04-thoracic-head-neck/thyroid-cancer.md
+  - "Track V. Breast, Gynecologic & Genitourinary Oncology":
+      - "Breast Cancer (HR+/HER2−, HER2+, & Triple-Negative Breast Cancer)": 05-breast-gyn-gu/breast-cancer.md
+      - "Cervical Cancer (Squamous Cell Carcinoma & Endocervical Adenocarcinoma)": 05-breast-gyn-gu/cervical-cancer.md
+      - "Ovarian Cancer (Epithelial Ovarian, Fallopian Tube & Primary Peritoneal Carcinoma)": 05-breast-gyn-gu/ovarian-cancer.md
+      - "Prostate Cancer (Localized, Locally Advanced, mHSPC, nmCRPC & mCRPC)": 05-breast-gyn-gu/prostate-cancer.md
+      - "Renal Cell Carcinoma (RCC) & Urothelial Carcinoma (Bladder / Upper Tract)": 05-breast-gyn-gu/renal-bladder-cancer.md
+# END AUTO-GENERATED NAV

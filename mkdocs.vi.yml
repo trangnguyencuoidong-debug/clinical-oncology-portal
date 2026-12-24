@@ -1,0 +1,104 @@
+site_name: Cổng Thông Tin Ung Thư Học Lâm Sàng & Y Học Chính Xác
+site_description: Cổng tra cứu và học tập chuyên sâu dựa trên bằng chứng về Ung thư học Lâm sàng, Dấu ấn Phân tử, Hướng dẫn NCCN/ESMO/WHO và Thực hành Lâm sàng tại Việt Nam
+site_author: Thanh-Thanh Thi Nguyen, MD, MSc
+site_url: https://trangnguyencuoidong-debug.github.io/clinical-oncology-portal/vi/
+docs_dir: docs/vi
+site_dir: site/vi
+copyright: "&copy; 2026 Thanh-Thanh Thi Nguyen, MD, MSc &mdash; Cổng Thông Tin Ung Thư Học Lâm Sàng &amp; Y Học Chính Xác"
+
+theme:
+  name: material
+  language: vi
+  logo: assets/images/logo-oncology-portal.jpg
+  favicon: assets/images/logo-oncology-portal.jpg
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: red
+      toggle:
+        icon: material/weather-night
+        name: Chuyển sang chế độ tối
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: red
+      toggle:
+        icon: material/weather-sunny
+        name: Chuyển sang chế độ sáng
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - toc.follow
+
+plugins:
+  - search:
+      lang: en
+      separator: '[\s\-\.]+'
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+  - tables
+  - attr_list
+  - md_in_html
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+  - javascripts/lang-switcher.js
+  - javascripts/study-progress.js
+
+# BEGIN AUTO-GENERATED NAV
+nav:
+  - Trang chủ: index.md
+  - "Nhóm I. Ung thư Thần kinh Trung ương":
+      - "U thần kinh đệm lan tỏa ở người trưởng thành (Đột biến IDH & U nguyên bào thần kinh đệm)": 01-neuro-oncology/glioma.md
+  - "Nhóm II. Bệnh lý Huyết học Ác tính":
+      - "Lơ-xê-mi cấp dòng tủy (AML)": 02-hematologic-malignancies/aml.md
+      - "Lơ-xê-mi cấp dòng lympho (ALL)": 02-hematologic-malignancies/all.md
+      - "Đa u tủy xương (Multiple Myeloma)": 02-hematologic-malignancies/multiple-myeloma.md
+      - "U lympho ác tính (DLBCL & U lympho Hodgkin)": 02-hematologic-malignancies/lymphoma.md
+  - "Nhóm III. Ung thư Tiêu hóa – Gan Mật Tụy":
+      - "Ung thư Dạ dày (Ung thư biểu mô tuyến Dạ dày & Chỗ nối Thực quản – Dạ dày)": 03-gi-hpb-oncology/gastric-cancer.md
+      - "Ung thư biểu mô tế bào gan (HCC)": 03-gi-hpb-oncology/liver-cancer-hcc.md
+      - "Ung thư Biểu mô Tuyến Ống Tụy (PDAC)": 03-gi-hpb-oncology/pancreatic-cancer.md
+      - "Ung thư Đại – Trực tràng (CRC)": 03-gi-hpb-oncology/colorectal-cancer.md
+      - "Ung thư Thực quản (Ung thư Biểu mô Vảy & Ung thư Biểu mô Tuyến)": 03-gi-hpb-oncology/esophageal-cancer.md
+  - "Nhóm IV. Ung thư Lồng ngực & Đầu Cổ":
+      - "Ung thư Phổi (NSCLC & SCLC)": 04-thoracic-head-neck/lung-cancer.md
+      - "Ung thư Vòm mũi họng (NPC)": 04-thoracic-head-neck/nasopharyngeal-cancer.md
+      - "Ung thư Tuyến giáp (Thể Biệt hóa, Thể Tủy & Thể Không biệt hóa)": 04-thoracic-head-neck/thyroid-cancer.md
+  - "Nhóm V. Ung thư Vú, Phụ khoa & Tiết niệu":
+      - "Ung thư Vú (HR+/HER2−, HER2+ & Ung thư Vú Bộ ba Âm tính)": 05-breast-gyn-gu/breast-cancer.md
+      - "Ung thư Cổ tử cung (Ung thư Biểu mô Vảy & Ung thư Biểu mô Tuyến Cổ trong)": 05-breast-gyn-gu/cervical-cancer.md
+      - "Ung thư Buồng trứng (Ung thư Biểu mô Buồng trứng, Ống dẫn trứng & Phúc mạc Nguyên phát)": 05-breast-gyn-gu/ovarian-cancer.md
+      - "Ung thư Tuyến tiền liệt (Khu trú, Tiến triển Tại chỗ, mHSPC, nmCRPC & mCRPC)": 05-breast-gyn-gu/prostate-cancer.md
+      - "Ung thư Biểu mô Tế bào Thận (RCC) & Ung thư Biểu mô Đường niệu (Bàng quang / Đường niệu trên)": 05-breast-gyn-gu/renal-bladder-cancer.md
+# END AUTO-GENERATED NAV
