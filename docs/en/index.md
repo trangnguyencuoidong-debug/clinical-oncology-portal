@@ -9,7 +9,7 @@ hide:
     <span class="onc-hero__eyebrow">Peer-Reviewed Precision Oncology Reference</span>
     <h1 class="onc-hero__title">Clinical Oncology &amp; Precision Medicine Portal</h1>
     <p class="onc-hero__lead">
-      A bilingual, evidence-based clinical oncology curriculum integrating WHO 5th Edition molecular pathology, AMP/ASCO/CAP &amp; OncoKB biomarker actionability, NCCN &amp; ESMO therapeutic pathways, and practical Vietnam Ministry of Health (MOH) clinical context across 18 major malignancies.
+      A bilingual, evidence-based clinical oncology curriculum integrating WHO 5th Edition molecular pathology, AMP/ASCO/CAP &amp; OncoKB biomarker actionability, NCCN &amp; ESMO therapeutic pathways, and practical Vietnam Ministry of Health (MOH) clinical context across 19 major malignancies.
     </p>
     <p class="onc-hero__meta">
       <span><strong>Author:</strong> Thanh-Thanh Thi Nguyen, MD, MSc</span>
@@ -36,15 +36,15 @@ hide:
     <span class="onc-kpi-label">Clinical Oncology Tracks</span>
   </div>
   <div class="onc-kpi-card">
-    <span class="onc-kpi-value">18</span>
+    <span class="onc-kpi-value">19</span>
     <span class="onc-kpi-label">Planned Major Cancers</span>
   </div>
   <div class="onc-kpi-card onc-kpi-card--live">
-    <span class="onc-kpi-value">18</span>
+    <span class="onc-kpi-value">19</span>
     <span class="onc-kpi-label">Peer-Reviewed Live Chapters</span>
   </div>
   <div class="onc-kpi-card onc-kpi-card--crimson">
-    <span class="onc-kpi-value" data-onc-kpi="completed">0 / 18</span>
+    <span class="onc-kpi-value" data-onc-kpi="completed">0 / 19</span>
     <span class="onc-kpi-label">Chapters Completed</span>
   </div>
 </section>
@@ -77,7 +77,7 @@ hide:
 
 <div class="onc-track-header">
   <h3 class="onc-track-title"><span class="onc-track-pill">Track II</span> Hematologic Malignancies</h3>
-  <span class="onc-track-count">4 / 4 Live &middot; 4 Cancers</span>
+  <span class="onc-track-count">5 / 5 Live &middot; 5 Cancers</span>
 </div>
 
 <div class="onc-disease-grid">
@@ -135,6 +135,20 @@ hide:
     <div>
       <div class="onc-disease-meta"><span>NCCN &middot; ESMO &middot; WHO &middot; VN MOH</span></div>
       <a class="onc-disease-link" href="02-hematologic-malignancies/lymphoma/">Open Chapter <span>&rarr;</span></a>
+    </div>
+  </article>
+  <article class="onc-disease-card onc-disease-card--live" data-onc-chapter="/02-hematologic-malignancies/cll">
+    <div>
+      <div class="onc-disease-top">
+        <span class="onc-badge onc-badge--live">Peer-Reviewed Live</span>
+        <span class="onc-chapter-done-chip">Completed ✓</span>
+      </div>
+      <h4 class="onc-disease-name">Chronic Lymphocytic Leukemia (CLL / SLL)</h4>
+      <p class="onc-disease-desc">iwCLL diagnostic &amp; watch-and-wait criteria, TP53/del(17p) &amp; IGHV risk stratification (CLL-IPI), continuous BTK inhibitors (acalabrutinib, zanubrutinib) vs. fixed-duration venetoclax combinations.</p>
+    </div>
+    <div>
+      <div class="onc-disease-meta"><span>NCCN &middot; ESMO &middot; WHO &middot; VN MOH</span></div>
+      <a class="onc-disease-link" href="02-hematologic-malignancies/cll/">Open Chapter <span>&rarr;</span></a>
     </div>
   </article>
 </div>

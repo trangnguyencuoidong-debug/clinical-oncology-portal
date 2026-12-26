@@ -1,15 +1,15 @@
 {
   "portal_name_en": "Clinical Oncology & Precision Medicine Portal",
   "portal_name_vi": "Cổng Thông Tin Ung Thư Học Lâm Sàng & Y Học Chính Xác",
-  "synced_at": "2026-12-23T03:18:27Z",
+  "synced_at": "2026-12-26T07:20:49Z",
   "hard_gate": {
     "review_status": "approved",
     "reviewer_agent": "Agent-2-Professor",
     "bilingual_parity_required": true
   },
   "total_tracks": 5,
-  "total_planned_diseases": 18,
-  "published_count": 18,
+  "total_planned_diseases": 19,
+  "published_count": 19,
   "queued_count": 0,
   "published_chapters": [
     {
@@ -71,6 +71,18 @@
       "review_status": "approved",
       "reviewer_agent": "Agent-2-Professor",
       "reviewed_date": "2026-12-22"
+    },
+    {
+      "slug": "cll",
+      "track": "02-hematologic-malignancies",
+      "path": "02-hematologic-malignancies/cll",
+      "title_en": "Chronic Lymphocytic Leukemia / Small Lymphocytic Lymphoma (CLL / SLL)",
+      "title_vi": "Lơ-xê-mi kinh dòng lympho / U lympho tế bào nhỏ (CLL / SLL)",
+      "short_en": "CLL / SLL",
+      "short_vi": "Lơ-xê-mi kinh dòng lympho (CLL)",
+      "review_status": "approved",
+      "reviewer_agent": "Agent-2-Professor",
+      "reviewed_date": "2026-12-26"
     },
     {
       "slug": "gastric-cancer",

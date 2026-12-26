@@ -9,7 +9,7 @@ hide:
     <span class="onc-hero__eyebrow">Cẩm nang Y học Chính xác Ung thư Đã Thẩm định</span>
     <h1 class="onc-hero__title">Cổng Thông Tin Ung Thư Học Lâm Sàng &amp; Y Học Chính Xác</h1>
     <p class="onc-hero__lead">
-      Nền tảng tra cứu và đào tạo ung thư học lâm sàng song ngữ dựa trên bằng chứng, tích hợp phân loại giải phẫu bệnh phân tử WHO ấn bản 5, dấu ấn sinh học đích theo AMP/ASCO/CAP &amp; OncoKB, phác đồ NCCN &amp; ESMO cùng bối cảnh thực hành lâm sàng tại Việt Nam (Bộ Y tế) trên 18 bệnh lý ung thư trọng điểm.
+      Nền tảng tra cứu và đào tạo ung thư học lâm sàng song ngữ dựa trên bằng chứng, tích hợp phân loại giải phẫu bệnh phân tử WHO ấn bản 5, dấu ấn sinh học đích theo AMP/ASCO/CAP &amp; OncoKB, phác đồ NCCN &amp; ESMO cùng bối cảnh thực hành lâm sàng tại Việt Nam (Bộ Y tế) trên 19 bệnh lý ung thư trọng điểm.
     </p>
     <p class="onc-hero__meta">
       <span><strong>Tác giả:</strong> BS. ThS. Nguyễn Thị Thanh Thanh (Thanh-Thanh Thi Nguyen, MD, MSc)</span>
@@ -36,15 +36,15 @@ hide:
     <span class="onc-kpi-label">Nhóm bệnh Ung thư Lâm sàng</span>
   </div>
   <div class="onc-kpi-card">
-    <span class="onc-kpi-value">18</span>
+    <span class="onc-kpi-value">19</span>
     <span class="onc-kpi-label">Bệnh lý Ung thư Trọng điểm</span>
   </div>
   <div class="onc-kpi-card onc-kpi-card--live">
-    <span class="onc-kpi-value">18</span>
+    <span class="onc-kpi-value">19</span>
     <span class="onc-kpi-label">Chương Đã Thẩm định Xuất bản</span>
   </div>
   <div class="onc-kpi-card onc-kpi-card--crimson">
-    <span class="onc-kpi-value" data-onc-kpi="completed">0 / 18</span>
+    <span class="onc-kpi-value" data-onc-kpi="completed">0 / 19</span>
     <span class="onc-kpi-label">Chương Đã Hoàn thành</span>
   </div>
 </section>
@@ -77,7 +77,7 @@ hide:
 
 <div class="onc-track-header">
   <h3 class="onc-track-title"><span class="onc-track-pill">Nhóm II</span> Bệnh lý Huyết học Ác tính</h3>
-  <span class="onc-track-count">4 / 4 Đã xuất bản &middot; 4 Bệnh lý</span>
+  <span class="onc-track-count">5 / 5 Đã xuất bản &middot; 5 Bệnh lý</span>
 </div>
 
 <div class="onc-disease-grid">
@@ -135,6 +135,20 @@ hide:
     <div>
       <div class="onc-disease-meta"><span>NCCN &middot; ESMO &middot; WHO &middot; VN MOH</span></div>
       <a class="onc-disease-link" href="02-hematologic-malignancies/lymphoma/">Mở Chương <span>&rarr;</span></a>
+    </div>
+  </article>
+  <article class="onc-disease-card onc-disease-card--live" data-onc-chapter="/02-hematologic-malignancies/cll">
+    <div>
+      <div class="onc-disease-top">
+        <span class="onc-badge onc-badge--live">Đã thẩm định</span>
+        <span class="onc-chapter-done-chip">Đã học xong ✓</span>
+      </div>
+      <h4 class="onc-disease-name">Lơ-xê-mi kinh dòng lympho (CLL / SLL)</h4>
+      <p class="onc-disease-desc">Tiêu chuẩn chẩn đoán &amp; theo dõi tích cực iwCLL, phân tầng nguy cơ TP53/del(17p) &amp; IGHV (CLL-IPI), thuốc ức chế BTK liên tục (acalabrutinib, zanubrutinib) và phối hợp venetoclax thời hạn cố định.</p>
+    </div>
+    <div>
+      <div class="onc-disease-meta"><span>NCCN &middot; ESMO &middot; WHO &middot; VN MOH</span></div>
+      <a class="onc-disease-link" href="02-hematologic-malignancies/cll/">Mở Chương <span>&rarr;</span></a>
     </div>
   </article>
 </div>

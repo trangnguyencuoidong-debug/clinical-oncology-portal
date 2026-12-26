@@ -68,6 +68,10 @@ DISEASE_DESCRIPTIONS: dict[str, dict[str, str]] = {
         "en": "Lugano PET-CT staging, DLBCL cell-of-origin & double-hit biology (R-CHOP, Pola-R-CHP, CAR-T) and classical Hodgkin lymphoma (ABVD, BrECADD, checkpoint blockade).",
         "vi": "Phân giai đoạn PET-CT Lugano, sinh học DLBCL & double-hit (R-CHOP, Pola-R-CHP, CAR-T) và u lympho Hodgkin kinh điển (ABVD, BrECADD, miễn dịch ức chế chốt).",
     },
+    "cll": {
+        "en": "iwCLL diagnostic & watch-and-wait criteria, TP53/del(17p) & IGHV risk stratification (CLL-IPI), continuous BTK inhibitors (acalabrutinib, zanubrutinib) vs. fixed-duration venetoclax combinations.",
+        "vi": "Tiêu chuẩn chẩn đoán & theo dõi tích cực iwCLL, phân tầng nguy cơ TP53/del(17p) & IGHV (CLL-IPI), thuốc ức chế BTK liên tục (acalabrutinib, zanubrutinib) và phối hợp venetoclax thời hạn cố định.",
+    },
     "gastric-cancer": {
         "en": "HER2, PD-L1 CPS, MSI/dMMR, and Claudin 18.2 biomarker testing; perioperative FLOT/D2 gastrectomy and first-line chemo-immunotherapy/targeted combinations.",
         "vi": "Xét nghiệm dấu ấn HER2, PD-L1 CPS, MSI/dMMR và Claudin 18.2; phẫu thuật D2 kèm FLOT chu phẫu và phối hợp hóa-miễn dịch/điều trị đích bước một.",

@@ -85,6 +85,7 @@ nav:
       - "Acute Lymphoblastic Leukemia (ALL)": 02-hematologic-malignancies/all.md
       - "Multiple Myeloma (MM)": 02-hematologic-malignancies/multiple-myeloma.md
       - "Malignant Lymphomas (DLBCL & Hodgkin Lymphoma)": 02-hematologic-malignancies/lymphoma.md
+      - "Chronic Lymphocytic Leukemia / Small Lymphocytic Lymphoma (CLL / SLL)": 02-hematologic-malignancies/cll.md
   - "Track III. Gastrointestinal & Hepatopancreatobiliary Cancers":
       - "Gastric Cancer (Gastric & Gastroesophageal Junction Adenocarcinoma)": 03-gi-hpb-oncology/gastric-cancer.md
       - "Hepatocellular Carcinoma (HCC)": 03-gi-hpb-oncology/liver-cancer-hcc.md

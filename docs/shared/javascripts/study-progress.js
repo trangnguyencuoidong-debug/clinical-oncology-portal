@@ -8,6 +8,7 @@
     "/02-hematologic-malignancies/all",
     "/02-hematologic-malignancies/multiple-myeloma",
     "/02-hematologic-malignancies/lymphoma",
+    "/02-hematologic-malignancies/cll",
     "/03-gi-hpb-oncology/gastric-cancer",
     "/03-gi-hpb-oncology/liver-cancer-hcc",
     "/03-gi-hpb-oncology/pancreatic-cancer",
@@ -22,7 +23,7 @@
     "/05-breast-gyn-gu/prostate-cancer",
     "/05-breast-gyn-gu/renal-bladder-cancer"
   ];
-  const TOTAL_PLANNED_DISEASES = 18;
+  const TOTAL_PLANNED_DISEASES = 19;
 /* END AUTO-GENERATED CHAPTERS */
 
   const PUBLISHED_SET = new Set(PUBLISHED_CHAPTERS);
